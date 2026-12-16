@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>Camera Desk</string>
+	<key>CFBundleExecutable</key>
+	<string>CameraDesk</string>
+	<key>CFBundleIdentifier</key>
+	<string>dev.noteware.CameraDesk</string>
+	<key>CFBundleName</key>
+	<string>Camera Desk</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Camera Desk connects to your UniFi Protect console for video, audio, snapshots, and activity.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Camera Desk uses your microphone while you talk through a Protect camera.</string>
+</dict>
+</plist>
