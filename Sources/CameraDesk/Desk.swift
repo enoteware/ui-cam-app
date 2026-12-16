@@ -5,6 +5,8 @@ import UniformTypeIdentifiers
 
 @MainActor @Observable
 final class Desk {
+    var showcaseFrames: [String: CGImage] = [:]
+    var showcaseIcon: NSImage?
     var api: ProtectAPI?
     var cameras: [Camera] = []
     var urls: [String: [String: URL]] = [:]
@@ -47,7 +49,7 @@ final class Desk {
     func camera(_ id: String) -> Camera? { cameras.first { $0.id == id } }
 
     func refresh() async {
-        guard !loading else { return }
+        guard !loading, showcaseFrames.isEmpty else { return }
         loading = true
         error = nil
         defer { loading = false }

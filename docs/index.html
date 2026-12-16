@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Camera Desk is a free, open-source Mac camera wall for UniFi Protect. See your feeds, listen and talk, and get alerts directly from your console.">
+  <meta name="theme-color" content="#f2f3eb">
+  <meta property="og:title" content="Camera Desk · UniFi Protect on your Mac">
+  <meta property="og:description" content="A local, open-source camera wall for your Mac.">
+  <meta property="og:image" content="https://enoteware.github.io/ui-cam-app/store/01-camera-wall.png">
+  <link rel="icon" href="assets/app-icon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Camera Desk · UniFi Protect on your Mac</title>
+</head>
+<body>
+  <header class="site-head shell">
+    <a class="wordmark" href="./"><img src="assets/app-icon.png" alt="" width="42" height="42">Camera Desk</a>
+    <nav aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a class="nav-source" href="https://github.com/enoteware/ui-cam-app">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> For UniFi Protect on macOS</p>
+        <h1 id="hero-title">Your cameras.<br><em>Right on your Mac.</em></h1>
+        <p class="hero-summary">Keep an eye on your UniFi Protect cameras from one Mac window. See the whole grid, listen in, or hold to talk when someone’s at the door.</p>
+        <div class="actions">
+          <a class="button primary" href="#install">Set up Camera Desk <span aria-hidden="true">↓</span></a>
+          <a class="subtle-link" href="https://github.com/enoteware/ui-cam-app">View source <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="requirements">Free and open source · macOS 14 and later</p>
+      </div>
+      <figure class="hero-media">
+        <div class="mac-frame">
+          <div class="mac-chrome" aria-hidden="true"><span></span><span></span><span></span><b>Camera Desk</b></div>
+          <img src="store/01-camera-wall.png" width="1440" height="900" alt="Camera Desk showing four sample feeds for a front entry, driveway, backyard, and patio.">
+        </div>
+        <figcaption>Camera Desk with demo feeds</figcaption>
+      </figure>
+    </section>
+    <section id="features" class="features shell" aria-labelledby="features-title">
+      <div class="section-intro">
+        <p class="eyebrow">Live monitoring</p>
+        <h2 id="features-title">A quick look or a closer one.</h2>
+      </div>
+      <div class="feature-row">
+        <article>
+          <div class="feature-mark tile-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <h3>Build a camera wall</h3>
+          <p>Change the grid, open a saved Protect view, or double-click a camera for a closer look.</p>
+        </article>
+        <article>
+          <div class="feature-mark wave-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>Listen and talk</h3>
+          <p>Listen to one camera at a time. Hold to speak through a compatible camera’s speaker.</p>
+        </article>
+        <article>
+          <div class="feature-mark bell-mark" aria-hidden="true"><i></i></div>
+          <h3>Get alerts on your Mac</h3>
+          <p>Choose doorbell, smart detection, or motion notifications while Camera Desk is open.</p>
+        </article>
+      </div>
+    </section>
+    <section class="privacy shell" aria-labelledby="local-title">
+      <div class="privacy-box">
+        <div><p class="eyebrow">Local by design</p><h2 id="local-title">Your feeds stay on your network.</h2></div>
+        <p>Camera Desk connects directly to your Protect console and saves its API key in macOS Keychain. There’s no Camera Desk account or telemetry. <a href="privacy.html">Privacy details <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </section>
+    <section id="install" class="install shell" aria-labelledby="install-title">
+      <div>
+        <p class="eyebrow">Install from source</p>
+        <h2 id="install-title">Put it on your Mac.</h2>
+        <p>You’ll need a Mac running macOS 14 or later, a UniFi Protect console on your local network, and a local Protect integration key. Install Xcode or its command-line tools, plus Python 3 and Homebrew.</p>
+        <a class="button outline" href="https://github.com/enoteware/ui-cam-app#install-from-source">Read the setup guide <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="terminal">
+        <div class="terminal-head"><span>Terminal</span><button id="copy" type="button" hidden>Copy commands</button></div>
+        <pre><code id="install-code">brew install ffmpeg
+git clone https://github.com/enoteware/ui-cam-app.git
+cd ui-cam-app
+scripts/install.sh
+scripts/connect.sh YOUR_CONSOLE_IP</code></pre>
+        <p>Replace <code>YOUR_CONSOLE_IP</code> with your Protect console’s private IPv4 address.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-foot shell">
+    <a class="wordmark" href="./"><img src="assets/app-icon.png" alt="" width="32" height="32">Camera Desk</a>
+    <p>An independent project, unaffiliated with Ubiquiti.</p>
+    <nav aria-label="Footer navigation">
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/enoteware/ui-cam-app/issues">Support</a>
+      <a href="store/">Store preview</a>
+    </nav>
+  </footer>
+  <script src="install.js" defer></script>
+</body>
+</html>

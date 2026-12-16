@@ -6,12 +6,21 @@ private let mint = Color(nsColor: NSColor(name: nil) { appearance in
         : NSColor(srgbRed: 0.02, green: 0.40, blue: 0.29, alpha: 1)
 })
 
+private let bundleIcon = Bundle.main.url(forResource: "CameraDesk", withExtension: "icns")
+    .flatMap(NSImage.init(contentsOf:))
+
 struct LibraryView: View {
     @Bindable var desk: Desk
-    @State private var showActivity = false
+    @State private var showActivity: Bool
     @State private var showNotifications = false
     @State private var showDetails = false
 
+    init(desk: Desk, activity: Bool = false) {
+        _desk = Bindable(wrappedValue: desk)
+        _showActivity = State(initialValue: activity)
+    }
+
+    private var isShowcase: Bool { !desk.showcaseFrames.isEmpty }
     private var selected: Camera? { desk.focus.flatMap(desk.camera) }
     private var availableQualities: [Quality] {
         guard let selected else { return [.auto, .low, .medium, .high] }
@@ -69,11 +78,17 @@ struct LibraryView: View {
     private var sidebar: some View {
         VStack(alignment: .leading, spacing: 20) {
             HStack(spacing: 9) {
-                Image(systemName: "video.circle.fill").foregroundStyle(mint).font(.system(size: 31, weight: .regular))
+                if let icon = desk.showcaseIcon ?? bundleIcon {
+                    Image(nsImage: icon).resizable().frame(width: 31, height: 31)
+                        .accessibilityHidden(true)
+                } else {
+                    Image(systemName: "video.circle.fill").foregroundStyle(mint).font(.system(size: 31))
+                        .accessibilityHidden(true)
+                }
                 Text("Camera Desk").font(.system(size: 17, weight: .semibold, design: .rounded))
             }.padding(.horizontal, 5)
 
-            ScrollView {
+            scroll {
                 VStack(alignment: .leading, spacing: 21) {
                     VStack(alignment: .leading, spacing: 3) {
                         sectionTitle("Views")
@@ -132,6 +147,14 @@ struct LibraryView: View {
         }.buttonStyle(.plain)
     }
 
+    @ViewBuilder private func scroll<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        if isShowcase {
+            content().frame(maxHeight: .infinity, alignment: .top)
+        } else {
+            ScrollView { content() }
+        }
+    }
+
     private var header: some View {
         HStack(spacing: 12) {
             if selected != nil {
@@ -145,16 +168,28 @@ struct LibraryView: View {
                     .font(.caption).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 6)
-            if selected == nil {
-                Picker("Grid columns", selection: $desk.columns) {
-                    Image(systemName: "rectangle.grid.1x2").accessibilityLabel("One column").tag(1)
-                    Image(systemName: "square.grid.2x2").accessibilityLabel("Two columns").tag(2)
-                    Image(systemName: "square.grid.3x3").accessibilityLabel("Three columns").tag(3)
-                }.labelsHidden().pickerStyle(.segmented).frame(width: 108).help("Grid columns")
+            if isShowcase {
+                if selected == nil {
+                    HStack(spacing: 8) {
+                        Image(systemName: "rectangle.grid.1x2")
+                        Image(systemName: "square.grid.2x2").foregroundStyle(mint)
+                        Image(systemName: "square.grid.3x3")
+                    }.padding(6).background(.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 5))
+                }
+                Label("Auto", systemImage: "chevron.up.chevron.down").font(.caption)
+                    .padding(5).background(.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 5))
+            } else {
+                if selected == nil {
+                    Picker("Grid columns", selection: $desk.columns) {
+                        Image(systemName: "rectangle.grid.1x2").accessibilityLabel("One column").tag(1)
+                        Image(systemName: "square.grid.2x2").accessibilityLabel("Two columns").tag(2)
+                        Image(systemName: "square.grid.3x3").accessibilityLabel("Three columns").tag(3)
+                    }.labelsHidden().pickerStyle(.segmented).frame(width: 108).help("Grid columns")
+                }
+                Picker("Stream quality", selection: $desk.quality) {
+                    ForEach(availableQualities) { Text($0.label).tag($0) }
+                }.labelsHidden().frame(width: 86).help("Stream quality")
             }
-            Picker("Stream quality", selection: $desk.quality) {
-                ForEach(availableQualities) { Text($0.label).tag($0) }
-            }.labelsHidden().frame(width: 86).help("Stream quality")
             Button {
                 desk.paused.toggle()
             } label: {
@@ -205,7 +240,7 @@ struct LibraryView: View {
                 let proposed = max(1, Int(proxy.size.width / 245))
                 let count = min(desk.columns, proposed)
                 let columns = Array(repeating: GridItem(.flexible(), spacing: 12), count: count)
-                ScrollView {
+                scroll {
                     LazyVGrid(columns: columns, spacing: 12) {
                         ForEach(desk.listedCameras) { camera in
                             cameraCard(camera, large: false)
@@ -227,8 +262,14 @@ struct LibraryView: View {
             else if stream == nil { "Quality unavailable" }
             else { "Connecting" }
         return VStack(spacing: 0) {
-            FrameView(api: desk.api, stream: desk.paused || !camera.online ? nil : stream,
-                      label: message, large: large, reload: desk.reloadID)
+            Group {
+                if let sample = desk.showcaseFrames[camera.id] {
+                    Image(decorative: sample, scale: 1).resizable().scaledToFit()
+                } else {
+                    FrameView(api: desk.api, stream: desk.paused || !camera.online ? nil : stream,
+                              label: message, large: large, reload: desk.reloadID)
+                }
+            }
                 .aspectRatio(16 / 9, contentMode: .fit)
                 .frame(maxWidth: .infinity, maxHeight: large ? .infinity : nil)
                 .background(.black)
@@ -344,7 +385,7 @@ struct LibraryView: View {
             if desk.events.isEmpty {
                 Text("Waiting for camera events").font(.callout).foregroundStyle(.secondary)
             } else {
-                ScrollView {
+                scroll {
                     LazyVStack(alignment: .leading, spacing: 0) {
                         ForEach(desk.events) { event in
                             let camera = event.device.flatMap(desk.camera)

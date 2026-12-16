@@ -3,7 +3,18 @@ import SwiftUI
 
 @main
 enum Launch {
-    static func main() {
+    @MainActor static func main() {
+        if CommandLine.arguments.count == 4 && CommandLine.arguments[1] == "--capture-showcase" {
+            do {
+                _ = NSApplication.shared
+                try Showcase.capture(from: URL(fileURLWithPath: CommandLine.arguments[2]),
+                                     to: URL(fileURLWithPath: CommandLine.arguments[3], isDirectory: true))
+            } catch {
+                FileHandle.standardError.write(Data("\(error.localizedDescription)\n".utf8))
+                exit(1)
+            }
+            return
+        }
         if CommandLine.arguments.contains("--configure") {
             do {
                 guard let data = try FileHandle.standardInput.readToEnd() else { throw DeskError.setup }
