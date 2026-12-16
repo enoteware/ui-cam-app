@@ -36,7 +36,7 @@ final class Desk {
             }
         }
     }
-    let speaker = Speaker()
+    @ObservationIgnored lazy var speaker = Speaker()
     let talkback = Talkback()
     private let notifications = CameraNotifications()
 

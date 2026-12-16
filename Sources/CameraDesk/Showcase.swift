@@ -6,9 +6,15 @@ import UniformTypeIdentifiers
 /// Renders the real Camera Desk view using generated footage for public screenshots.
 @MainActor
 enum Showcase {
+    private enum SheetError: LocalizedError {
+        case invalid
+        var errorDescription: String? { "Choose a readable image with at least two pixels in each direction." }
+    }
+
     static func sampleDesk(from source: URL) throws -> Desk {
         guard let imageSource = CGImageSourceCreateWithURL(source as CFURL, nil),
-              let sheet = CGImageSourceCreateImageAtIndex(imageSource, 0, nil) else { throw DeskError.response }
+              let sheet = CGImageSourceCreateImageAtIndex(imageSource, 0, nil),
+              sheet.width >= 2, sheet.height >= 2 else { throw SheetError.invalid }
 
         let desk = Desk()
         desk.showcaseIcon = NSImage(contentsOf: source.deletingLastPathComponent().appendingPathComponent("app-icon.png"))
@@ -28,7 +34,8 @@ enum Showcase {
         let height = sheet.height / 2
         for (index, camera) in desk.cameras.enumerated() {
             let area = CGRect(x: index % 2 * width, y: index / 2 * height, width: width, height: height)
-            desk.showcaseFrames[camera.id] = sheet.cropping(to: area)
+            guard let frame = sheet.cropping(to: area) else { throw SheetError.invalid }
+            desk.showcaseFrames[camera.id] = frame
         }
         desk.version = "7.4"
         desk.eventState = "Connected"

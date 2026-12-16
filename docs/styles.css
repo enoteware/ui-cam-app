@@ -130,7 +130,7 @@ figcaption { color: var(--muted); font-size: .73rem; text-align: right; margin-t
   .site-head .wordmark img { width: 32px; height: 32px; }
   nav { gap: 13px; }
   nav a { font-size: .78rem; }
-  .site-head nav a:first-child { display: none; }
+  .nav-features { display: none; }
   .nav-source { padding: 4px 8px; }
   .hero { padding-bottom: 41px; }
   .hero h1 { font-size: clamp(39px, 11vw, 57px); }
